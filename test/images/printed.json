@@ -1,14 +1,14 @@
 {
  "binary|all": {
-  "hash": "329971653c9eadce",
+  "hash": "072262c8a2b7524c",
   "buf": "ok"
  },
  "binary|referenced": {
-  "hash": "329971653c9eadce",
+  "hash": "072262c8a2b7524c",
   "buf": "ok"
  },
  "binary|user": {
-  "hash": "329971653c9eadce",
+  "hash": "072262c8a2b7524c",
   "buf": "ok"
  },
  "buf-breaking/current/breaking_custom_plugins|all": {
@@ -180,15 +180,15 @@
   "buf": "ok"
  },
  "buf-breaking/current/breaking_field_same_cpp_string_type|all": {
-  "hash": "54485e314eacfaec",
+  "hash": "23ce54f5b4a0f1e7",
   "buf": "ok"
  },
  "buf-breaking/current/breaking_field_same_cpp_string_type|referenced": {
-  "hash": "54485e314eacfaec",
+  "hash": "23ce54f5b4a0f1e7",
   "buf": "ok"
  },
  "buf-breaking/current/breaking_field_same_cpp_string_type|user": {
-  "hash": "54485e314eacfaec",
+  "hash": "23ce54f5b4a0f1e7",
   "buf": "ok"
  },
  "buf-breaking/current/breaking_field_same_ctype|all": {
@@ -888,15 +888,15 @@
   "buf": "ok"
  },
  "buf-breaking/previous/breaking_field_same_cpp_string_type|all": {
-  "hash": "d6088aa3088bf2bd",
+  "hash": "cd551073b6adfe79",
   "buf": "ok"
  },
  "buf-breaking/previous/breaking_field_same_cpp_string_type|referenced": {
-  "hash": "d6088aa3088bf2bd",
+  "hash": "cd551073b6adfe79",
   "buf": "ok"
  },
  "buf-breaking/previous/breaking_field_same_cpp_string_type|user": {
-  "hash": "d6088aa3088bf2bd",
+  "hash": "cd551073b6adfe79",
   "buf": "ok"
  },
  "buf-breaking/previous/breaking_field_same_ctype|all": {
@@ -1428,15 +1428,15 @@
   "buf": "ok"
  },
  "bundle|all": {
-  "hash": "f2e407a92bebaacc",
+  "hash": "636375ce993abb0c",
   "buf": "ok"
  },
  "bundle|referenced": {
-  "hash": "f2e407a92bebaacc",
+  "hash": "636375ce993abb0c",
   "buf": "ok"
  },
  "bundle|user": {
-  "hash": "f2e407a92bebaacc",
+  "hash": "636375ce993abb0c",
   "buf": "ok"
  },
  "cases/annotations/PB-3.10|all": {
@@ -1773,6 +1773,18 @@
  },
  "cases/frontend/TXT-10|user": {
   "hash": "d3f538ac9856a3bc",
+  "buf": "ok"
+ },
+ "cases/frontend/TXT-11|all": {
+  "hash": "348eb8648c6a5051",
+  "buf": "ok"
+ },
+ "cases/frontend/TXT-11|referenced": {
+  "hash": "348eb8648c6a5051",
+  "buf": "ok"
+ },
+ "cases/frontend/TXT-11|user": {
+  "hash": "348eb8648c6a5051",
   "buf": "ok"
  },
  "cases/frontend/TXT-1|all": {
@@ -3996,15 +4008,15 @@
   "buf": "ok"
  },
  "googleapis|all": {
-  "hash": "19953f29ebf3c323",
+  "hash": "1a63377025f1c9fa",
   "buf": "ok"
  },
  "googleapis|referenced": {
-  "hash": "19953f29ebf3c323",
+  "hash": "1a63377025f1c9fa",
   "buf": "ok"
  },
  "googleapis|user": {
-  "hash": "19953f29ebf3c323",
+  "hash": "1a63377025f1c9fa",
   "buf": "ok"
  },
  "named/comments-after-trailing|all": {
@@ -4116,15 +4128,15 @@
   "buf": "ok"
  },
  "named/comments|all": {
-  "hash": "4ba9d36c1901d68c",
+  "hash": "1b47cc9911f76ea7",
   "buf": "ok"
  },
  "named/comments|referenced": {
-  "hash": "4ba9d36c1901d68c",
+  "hash": "1b47cc9911f76ea7",
   "buf": "ok"
  },
  "named/comments|user": {
-  "hash": "4ba9d36c1901d68c",
+  "hash": "1b47cc9911f76ea7",
   "buf": "ok"
  },
  "named/edition2024|all": {

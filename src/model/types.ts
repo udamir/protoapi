@@ -198,7 +198,7 @@ export interface MFile extends MOptionHolder {
   /** "" when the file has no package */
   package: string
   imports: MImport[]
-  /** header comment (detached comment above syntax / package) */
+  /** the file's comments: the detached header above the first statement, then the comments attached to syntax / edition and package */
   header?: string
   messages: MMessage[]
   enums: MEnum[]

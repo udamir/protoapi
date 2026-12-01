@@ -408,8 +408,14 @@ export const textToModel = (
     const first = tokenRange(statements[0])
     const last = tokenRange(statements[statements.length - 1])
     if (first && last) file.locs[""] = loc(first[0], last[1])
-    const detached = statements[0].leadingDetachedComments
-    if (detached?.length) file.header = groupsText(detached)?.replace(/\n?$/, "")
+    // the file's description (spec §3.3): the detached header above the first statement, then the comment attached
+    // to the `syntax` / `edition` statement, then the one attached to the `package` statement
+    // (a statement's attached comment is the group nearest to it, as `commentsOf` reads it)
+    const lead = (types: string[]) => statements.find((st) => types.includes(st.type))?.leadingComments?.slice(-1)
+    const parts = [statements[0].leadingDetachedComments, lead(["syntax", "edition"]), lead(["package"])]
+      .map((g) => groupsText(g)?.replace(/\n?$/, ""))
+      .filter(Boolean)
+    if (parts.length) file.header = parts.join("\n\n")
   }
   let optionImportSeen = false
   for (const st of statements) {

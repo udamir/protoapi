@@ -48,7 +48,10 @@
     "file": {
       "type": "object",
       "properties": {
-        "description": { "type": "string", "description": "The file header comment. Absent on bundled files." },
+        "description": {
+          "type": "string",
+          "description": "The file's comments: the detached file header, then the comments attached to syntax / edition and package. Absent on bundled files."
+        },
         "syntax": { "$ref": "#/$defs/syntax" },
         "package": { "type": "string" },
         "imports": { "type": "array", "items": { "type": "string" } },

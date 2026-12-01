@@ -297,7 +297,8 @@ export const convertFile = (f: Json, issues: BuildIssue[]): MFile => {
       message: `${path} has no SourceCodeInfo; the source map is empty`,
       file: path,
     })
-  // header rule (spec §3.3): the detached comments of the first statement, as the text producer reads them
+  // the file's description (spec §3.3), as the text producer reads it: the detached comments of the first statement,
+  // then the comments attached to `syntax` / `edition` and to `package`
   const header = src.header()
   if (header.length) file.header = header.join("\n\n")
   const ctx: Ctx = { src, file, syntax }

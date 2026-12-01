@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A file's `description` also takes the comment written directly above its `syntax` / `edition` statement and the one directly above its `package` statement, after the detached file header (separated by an empty line). Before, only a comment separated from the first statement by a blank line was kept, so a file comment written right on `syntax` was lost. Both producers read it the same way.
+
 ## 0.1.0 (2026-11-25)
 
 First release of protoapi: the ProtoApi 0.1 document format for Protocol Buffers APIs, two producers (`.proto` text and `FileDescriptorSet`), a printer back to `.proto` text, and a source map for every document. Requires Node.js 18 or later; runs in browsers.

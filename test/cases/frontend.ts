@@ -172,6 +172,22 @@ message User {
     },
   },
   {
+    id: "TXT-11",
+    title: "a file's description: its detached header, then the comments attached to syntax / edition and to package",
+    sources: {
+      "attached.proto": `// Attached to syntax.\nsyntax = "proto3";\npackage a;\nmessage A {}\n`,
+      "package.proto": `syntax = "proto3";\n\n// Attached to package.\npackage b;\nmessage B {}\n`,
+      "all.proto": `// The header.\n\n// On the edition.\nedition = "2023";\n\n/* On the package. */\npackage c;\n\n// A message, not the file.\nmessage C {}\n`,
+      "none.proto": `syntax = "proto3";\npackage d;\n\n// A message, not the file.\nmessage D {}\n`,
+    },
+    check: (r, x) => {
+      x(r.document.files?.["attached.proto"]?.description).toBe("Attached to syntax.")
+      x(r.document.files?.["package.proto"]?.description).toBe("Attached to package.")
+      x(r.document.files?.["all.proto"]?.description).toBe("The header.\n\nOn the edition.\n\nOn the package.")
+      x(r.document.files?.["none.proto"]?.description).toBeUndefined()
+    },
+  },
+  {
     id: "TXT-10",
     title: "Object.prototype names without a package: components, conventions, option map and Struct keys",
     sources: {

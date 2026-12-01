@@ -20,7 +20,10 @@ export interface ProtoApiDocument {
 }
 
 export interface ProtoApiFile {
-  /** detached comment block(s) at the top of the file, if any; never on a file marked `bundled` (its licence header) */
+  /**
+   * the file's comments: the detached comment block(s) at the top of the file, then the comments attached to the
+   * `syntax` / `edition` and `package` statements; never on a file marked `bundled` (its licence header)
+   */
   description?: string
   /**
    * Absent only for a `.proto` file with a syntax error before its first statement was complete: the producer does not guess a syntax it could not read. A syntax error later in the file keeps the syntax and package statements parsed before it.

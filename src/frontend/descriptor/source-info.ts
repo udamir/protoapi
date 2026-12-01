@@ -87,9 +87,12 @@ export class SourceIndex {
     return this.locations.length === 0
   }
 
-  /** The detached comments of the file header (spec §3.3): those of `syntax` / `edition`, else of the location that starts first in the file, preferring one with detached comments. */
+  /**
+   * The comments of the file's description (spec §3.3): the detached comments of `syntax` / `edition`, else of the location that starts first in the file, preferring one with detached comments; then the comment attached to `syntax` / `edition` and the one attached to `package`.
+   */
   header(): string[] {
-    let first = this.node([FILE.syntax])?.loc ?? this.node([FILE.edition])?.loc
+    const syntax = this.node([FILE.syntax])?.loc ?? this.node([FILE.edition])?.loc
+    let first = syntax
     if (!first) {
       let fs: number[] = []
       for (const l of this.locations) {
@@ -102,7 +105,11 @@ export class SourceIndex {
         }
       }
     }
-    return detachedOf(first)
+    return [
+      ...detachedOf(first),
+      str(syntax, "leadingComments"),
+      str(this.node([FILE.package])?.loc, "leadingComments"),
+    ].filter((c): c is string => !!c)
   }
 
   private node(path: number[]): TrieNode | undefined {
